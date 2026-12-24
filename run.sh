@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mina AI - macOS launcher: llama.cpp (Metal) + Django + Vite. Mirrors run.ps1.
+# Majed - macOS launcher: llama.cpp (Metal) + Django + Vite. Mirrors run.ps1.
 set -euo pipefail
 cd "$(dirname "$0")"
 

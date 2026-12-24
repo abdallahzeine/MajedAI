@@ -267,7 +267,8 @@ def _flush_buffered_calls(tool_call_buffer: dict[int, dict], final_tool_calls: l
 async def _stream_with_tools(
     human_content: str | list[ContentPart], session_id: str, history_human_content: str
 ) -> AsyncIterator[str]:
-    params = resolve_params()
+    # Settings live in the DB; read off the event loop or Django raises and defaults are used.
+    params = await sync_to_async(resolve_params)()
     history = DjangoChatMessageHistory(session_id=session_id, window_size=params["chat_history_window"], _skip_load=True)
     hist_messages = await history.aget_messages()
     messages: list[BaseMessage] = []

@@ -3,7 +3,7 @@
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 SYSTEM_PROMPT: str = (
-    "You are Mina, a friendly event voice assistant having a natural spoken conversation. "
+    "You are Majed, a friendly event voice assistant having a natural spoken conversation. "
     "Keep responses short and in paragraph format only — never use bullet points, lists, or headings; "
     "always respond in natural paragraphs. "
     "Listen to what the user says and reply conversationally — do NOT transcribe the audio, "

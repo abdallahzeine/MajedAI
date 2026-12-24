@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mina AI - macOS zero-to-ready setup (Apple Silicon focus).
+# Majed - macOS zero-to-ready setup (Apple Silicon focus).
 # Idempotent: safe to re-run. Does not touch git.
 set -euo pipefail
 cd "$(dirname "$0")"

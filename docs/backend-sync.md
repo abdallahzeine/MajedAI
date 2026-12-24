@@ -25,7 +25,7 @@ Run the following commands inside your local project repository:
 
 ### Step 1: Add Upstream Remote & Fetch
 ```bash
-git remote add upstream https://github.com/abdallahzeine/MinaAI.git
+git remote add upstream <upstream-repo-url>
 git fetch upstream
 ```
 

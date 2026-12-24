@@ -10,7 +10,7 @@ export default defineConfig({
   ],
   server: {
     proxy: {
-      // Muse 1.2 Django backend (Backend on :8000). Proxying keeps every browser
+      // Django backend (Backend on :8000). Proxying keeps every browser
       // request same-origin, so the backend needs no CORS configuration.
       '/api': {
         target: 'http://127.0.0.1:8000',

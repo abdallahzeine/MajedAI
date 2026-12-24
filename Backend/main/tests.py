@@ -1,7 +1,10 @@
+from unittest.mock import patch
+
+from asgiref.sync import sync_to_async
 from django.test import TestCase
 from rest_framework.test import APIClient
 from main.core.config import get_dev_settings, resolve_params, set_dev_settings
-from main.core.agent import get_llm, _get_llm_with_thinking
+from main.core.agent import get_llm, stream_text
 from main.models import Setting
 
 
@@ -28,7 +31,7 @@ class DevSettingsTests(TestCase):
             "chat_history_window": 15,
             "thinking_level": "high",
             "extra_params": '{"top_p": 0.95, "max_tokens": 2048}',
-            "system_prompt": "Custom system prompt for Mina AI",
+            "system_prompt": "Custom system prompt for Majed",
             "tts_base_url": "https://openrouter.ai/api/v1",
             "tts_api_key": "sk-or-v1-ttstestkey",
         }
@@ -42,7 +45,7 @@ class DevSettingsTests(TestCase):
         self.assertEqual(data["settings"]["tts_api_key"], "sk-or-v1-ttstestkey")
         self.assertEqual(data["settings"]["thinking_level"], "high")
         self.assertEqual(data["settings"]["extra_params"], '{"top_p": 0.95, "max_tokens": 2048}')
-        self.assertEqual(data["settings"]["system_prompt"], "Custom system prompt for Mina AI")
+        self.assertEqual(data["settings"]["system_prompt"], "Custom system prompt for Majed")
 
         # Verify resolve_params reads newly saved settings
         params = resolve_params()
@@ -81,3 +84,18 @@ class DevSettingsTests(TestCase):
         }, format="json")
         self.assertEqual(resp_v.status_code, 200)
         self.assertTrue(resp_v.json()["count"] > 0)
+
+    async def test_chat_uses_saved_settings(self):
+        await sync_to_async(set_dev_settings)({"base_url": "http://localhost:8080/v1", "model": "saved-model"})
+        seen = {}
+
+        def capture(params):
+            seen.update(params)
+            raise RuntimeError("stop before calling the model")
+
+        with patch("main.core.agent._get_llm_with_thinking", side_effect=capture):
+            with self.assertRaises(RuntimeError):
+                async for _ in stream_text("hi", "test-session"):
+                    pass
+        self.assertEqual(seen["base_url"], "http://localhost:8080/v1")
+        self.assertEqual(seen["model"], "saved-model")

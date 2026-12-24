@@ -49,9 +49,10 @@ lerna-debug.log*
 Backend/assets/generated*.wav
 Backend/assets/*.pdf
 frontend/public/generated*.wav
-generated_*.wav
-test_output*.wav
 *.wav
+# Reference voices are source files, not generated output
+!Backend/assets/reference.wav
+!Backend/assets/voices/*.wav
 
 # ── Env & secrets ─────────────────────────────────────────────────
 .env

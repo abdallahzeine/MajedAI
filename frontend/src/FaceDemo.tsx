@@ -7,6 +7,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { SpeakingEngine } from './speaking'
 import { IdleEngine, ThinkingEngine } from './motion'
+import { FACE_EXPOSURE, addFaceLights, applyFaceLook } from './faceLook'
 import './FaceDemo.css'
 
 export type AvatarPhase = 'idle' | 'listening' | 'thinking' | 'speaking'
@@ -35,9 +36,10 @@ export default function FaceDemo({ phase }: FaceDemoProps) {
     let disposed = false
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 3))
     renderer.setSize(mount.clientWidth || 1, mount.clientHeight || 1, false)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = FACE_EXPOSURE
     const canvas = renderer.domElement
     canvas.className = 'face-canvas'
     mount.appendChild(canvas)
@@ -60,6 +62,8 @@ export default function FaceDemo({ phase }: FaceDemoProps) {
       const m = o as THREE.Mesh
       m.geometry?.dispose?.()
     })
+    const removeLights = addFaceLights(scene)
+    let disposeLook = () => {}
 
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.enabled = false
@@ -67,7 +71,8 @@ export default function FaceDemo({ phase }: FaceDemoProps) {
     let faceMesh: THREE.Mesh | null = null
     let headGroup: THREE.Group | null = null
 
-    const clock = new THREE.Clock()
+    const timer = new THREE.Timer()
+    timer.connect(document)
     const idle = new IdleEngine()
     const think = new ThinkingEngine()
     const speak = new SpeakingEngine()
@@ -85,7 +90,8 @@ export default function FaceDemo({ phase }: FaceDemoProps) {
 
     const animate = () => {
       if (disposed) return
-      const delta = clock.getDelta()
+      timer.update()
+      const delta = timer.getDelta()
       elapsed += delta
 
       const p = phaseRef.current
@@ -143,9 +149,9 @@ export default function FaceDemo({ phase }: FaceDemoProps) {
     const ktx2 = new KTX2Loader().setTranscoderPath('/libs/basis/').detectSupport(renderer)
     const loader = new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder)
 
-    // Simple three.js example: load original facecap.glb as-is.
-    // No eye pixel decoding, no brown tint. Animations (Idle/Thinking/Speaking
-    // morphs + head slerp) are preserved.
+    // Load facecap.glb, then repaint it (skin, eyes, brows, lips, teeth and
+    // short hair; see faceLook.ts). Geometry and morph targets are untouched,
+    // so the Idle/Thinking/Speaking morphs and the head slerp work as before.
     loader.load(
       '/models/gltf/facecap.glb',
       (gltf) => {
@@ -155,22 +161,18 @@ export default function FaceDemo({ phase }: FaceDemoProps) {
           const mesh = o as THREE.Mesh
           if (!faceMesh && mesh.isMesh && mesh.morphTargetDictionary) {
             faceMesh = mesh
-            // Multiply color so eyebrows/details in map are kept (not solid replace)
-            const origMat = mesh.material as THREE.MeshStandardMaterial
-            const skinMat = origMat.clone()
-            skinMat.color.set(0xcfa37e)
-            skinMat.roughness = 0.75
-            skinMat.metalness = 0
-            // keep origMat.map (eyebrows etc.) — color multiplies with map
-            mesh.material = skinMat
             headGroup = (mesh.parent as THREE.Group) ?? null
             if (headGroup && headGroup.type !== 'Group' && headGroup.type !== 'Scene') {
               headGroup = gltf.scene as unknown as THREE.Group
             }
           }
-          // Old first style — eyes keep original material, no eye color change.
-          // Animations preserved, eye pupil color left as original.
         })
+        try {
+          disposeLook = applyFaceLook(gltf.scene, renderer)
+        } catch (err) {
+          // Keep the model's own materials rather than failing to show a face.
+          console.warn('[FaceDemo] could not apply the face look', err)
+        }
         setStatus('ready')
       },
       undefined,
@@ -217,6 +219,9 @@ export default function FaceDemo({ phase }: FaceDemoProps) {
           x.dispose()
         }
       })
+      timer.dispose()
+      disposeLook()
+      removeLights()
       envRT.dispose()
       pmrem.dispose()
       ktx2.dispose()

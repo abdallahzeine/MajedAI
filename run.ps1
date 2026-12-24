@@ -1,4 +1,4 @@
-# Mina AI - Windows launcher: llama.cpp + Django + Vite. Mirrors run.sh.
+# Majed - Windows launcher: llama.cpp + Django + Vite. Mirrors run.sh.
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 

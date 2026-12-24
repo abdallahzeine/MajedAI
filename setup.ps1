@@ -1,4 +1,4 @@
-# Mina AI - Windows zero-to-ready setup. Idempotent, re-runs safely, touches no git.
+# Majed - Windows zero-to-ready setup. Idempotent, re-runs safely, touches no git.
 # Run: powershell -ExecutionPolicy Bypass -File .\setup.ps1
 $ErrorActionPreference = "Stop"
 function Info($m) { Write-Host "[setup] $m" -ForegroundColor Cyan }

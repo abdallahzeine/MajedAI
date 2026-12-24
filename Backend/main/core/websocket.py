@@ -77,7 +77,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         if t in ("stop", "cancel"):
             try:
                 from .tts import get_tts_service
-                get_tts_service().interrupt()
+                (await sync_to_async(get_tts_service)()).interrupt()
             except Exception:
                 pass
             if self._stream_task and not self._stream_task.done():
@@ -131,7 +131,7 @@ class ChatConsumer(AsyncWebsocketConsumer):
         try:
             from .tts import get_tts_service
 
-            svc = get_tts_service()
+            svc = await sync_to_async(get_tts_service)()
             synth_fut = asyncio.ensure_future(
                 sync_to_async(svc.synthesize, thread_sensitive=False)(text, progress_cb=_progress_cb)
             )

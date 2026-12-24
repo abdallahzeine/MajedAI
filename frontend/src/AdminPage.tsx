@@ -138,9 +138,9 @@ function AdminPage() {
     <div className="admin-page">
       <header className="admin-header">
         <a className="admin-nav-link" href="/">
-          <ArrowLeft size={16} /> Back to Mina
+          <ArrowLeft size={16} /> Back to Majed
         </a>
-        <h1>Mina AI — Admin Analytics</h1>
+        <h1>Majed — Admin Analytics</h1>
         <div className="admin-header-actions">
           <a
             className="admin-nav-link dev-link"
@@ -209,7 +209,7 @@ function AdminPage() {
           <section className="admin-section">
             <h2>Info Capture Rates</h2>
             {data.overview.total_leads === 0 ? (
-              <p className="empty">No people captured yet — leads appear when Mina saves contact info during sessions.</p>
+              <p className="empty">No people captured yet — leads appear when Majed saves contact info during sessions.</p>
             ) : (
               <ul className="bar-list">
                 {captures.map((c) => (

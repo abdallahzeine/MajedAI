@@ -5,7 +5,7 @@ from django.apps import AppConfig
 logger = logging.getLogger(__name__)
 class MainConfig(AppConfig):
     name: str = "main"
-    verbose_name = "Mina Main"
+    verbose_name = "Majed"
     def ready(self) -> None:
         import sys
         argv = " ".join(sys.argv).lower()
@@ -26,7 +26,7 @@ class MainConfig(AppConfig):
 
                 ok = ensure_tts_warm()
                 if ok:
-                    logger.info("[MinaAI] Both models (TTS on GPU & LLM on CPU) are fully loaded, pre-warmed, and ready for input!")
+                    logger.info("[Majed] Both models (TTS on GPU & LLM on CPU) are fully loaded, pre-warmed, and ready for input!")
                 else:
                     logger.info("[TTS] Prewarm skipped or not ready; will load on first use")
             except Exception:

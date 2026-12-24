@@ -193,7 +193,7 @@ class OpenAITTSProvider(BaseTTSProvider):
         headers = {
             "Content-Type": "application/json",
             "HTTP-Referer": "http://localhost:8000",
-            "X-Title": "Mina AI",
+            "X-Title": "Majed",
         }
         if target_api_key:
             headers["Authorization"] = f"Bearer {target_api_key}"

@@ -9,7 +9,7 @@ const IDLE: AvatarState = { phase: 'idle', emotion: 'neutral' }
 export const SPEAKING: AvatarState = { phase: 'speaking', emotion: 'neutral' }
 
 function getSessionId() {
-  const key = 'mina_session_id'
+  const key = 'majed_session_id'
   let v = localStorage.getItem(key)
   if (!v) {
     v = crypto.randomUUID()
@@ -473,11 +473,12 @@ function App() {
       </div>
 
       {(transcript || isAudioLoading) && (
-        <div className="transcript-box">
+        <div className="transcript-box" dir="auto">
 
           {transcript}
           <button
             type="button"
+            dir="ltr"
             onClick={replayLast}
             title={replayError ? 'Synthesis failed — try again' : isAudioLoading ? (genPct !== null ? `Generating voice… ${genPct}%` : 'Generating voice…') : 'Replay cloned voice'}
             disabled={!hasAudio || isAudioLoading}

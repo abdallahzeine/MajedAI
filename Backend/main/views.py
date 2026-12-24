@@ -285,7 +285,7 @@ def _extract_voices_from_api(base_url: str, api_key: str, model: str = "") -> tu
         "Accept": "application/json",
         "Content-Type": "application/json",
         "HTTP-Referer": "http://localhost:8000",
-        "X-Title": "Mina AI",
+        "X-Title": "Majed",
     }
     if api_key:
         headers["Authorization"] = f"Bearer {api_key}"

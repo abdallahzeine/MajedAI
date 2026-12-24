@@ -531,7 +531,7 @@ function DevPage() {
             <ArrowLeft size={16} /> Admin Analytics
           </a>
           <a className="dev-nav-link muted" href="/">
-            Mina App
+            Majed App
           </a>
         </div>
         <div className="dev-header-title">
@@ -639,7 +639,7 @@ function DevPage() {
             <div className="llama-cpp-banner">
               <Cpu size={15} className="alert-icon-blue" />
               <span>
-                <strong>Local Gemma 4 Engine Active:</strong> Mina AI is configured to run Gemma 4 locally on <code>llama.cpp</code> (<code>http://localhost:8080/v1</code>) with Thinking Level set to <strong>Medium</strong>. Remote endpoint fields are disabled.
+                <strong>Local Gemma 4 Engine Active:</strong> Majed is configured to run Gemma 4 locally on <code>llama.cpp</code> (<code>http://localhost:8080/v1</code>) with Thinking Level set to <strong>Medium</strong>. Remote endpoint fields are disabled.
               </span>
             </div>
           )}
@@ -1038,7 +1038,7 @@ function DevPage() {
             <div className="llama-cpp-banner">
               <Volume2 size={15} className="alert-icon-blue" />
               <span>
-                <strong>Local Audar Engine Active:</strong> Mina AI runs <code>Audar-TTS-V1-Flash</code> locally (24kHz low-latency streaming neural synthesis with inline emotion tags).
+                <strong>Local Audar Engine Active:</strong> Majed runs <code>Audar-TTS-V1-Flash</code> locally (24kHz low-latency streaming neural synthesis with inline emotion tags).
               </span>
             </div>
           )}
@@ -1103,7 +1103,7 @@ function DevPage() {
                 {settings.tts_api_key
                   ? 'Using separate dedicated TTS API key.'
                   : settings.api_key
-                  ? 'Blank: Mina AI automatically uses the LLM API Key configured above.'
+                  ? 'Blank: Majed automatically uses the LLM API Key configured above.'
                   : 'Bearer token sent in Authorization header to the TTS endpoint.'}
               </span>
             </div>
@@ -1330,7 +1330,7 @@ function DevPage() {
             <h2>System Prompt</h2>
           </div>
           <p className="card-desc">
-            Define Mina AI&apos;s behavior, language rules, tone, and character persona.
+            Define Majed&apos;s behavior, language rules, tone, and character persona.
           </p>
 
           <div className="form-group">
